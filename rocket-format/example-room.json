@@ -1,0 +1,21 @@
+{
+  "format": "rocket-design",
+  "version": 1,
+  "name": "Dovecote",
+  "parts": [
+    {"id":"p1","type":"probe"},
+    {"id":"p2","type":"room","parent":"p1","attach":"bottom"},
+    {"id":"p3","type":"tank-m1","parent":"p2","attach":"bottom"},
+    {"id":"p4","type":"engine-s-vac","parent":"p3","attach":"bottom"},
+    {"id":"p5","type":"decoupler-m","parent":"p4","attach":"bottom"},
+    {"id":"p6","type":"tank-m1","parent":"p5","attach":"bottom"},
+    {"id":"p7","type":"tank-m1","parent":"p6","attach":"bottom"},
+    {"id":"p8","type":"tank-m1","parent":"p7","attach":"bottom"},
+    {"id":"p9","type":"engine-m","parent":"p8","attach":"bottom"},
+    {"id":"p10","type":"leg-m","parent":"p3","attach":"side","side":"left","offset":-1},
+    {"id":"p11","type":"leg-m","parent":"p3","attach":"side","side":"right","offset":-1},
+    {"id":"p12","type":"fin-s","parent":"p8","attach":"side","side":"left","offset":-0.3},
+    {"id":"p13","type":"fin-s","parent":"p8","attach":"side","side":"right","offset":-0.3}
+  ],
+  "stages": [["p9"],["p4","p5"]]
+}

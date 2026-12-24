@@ -1,0 +1,17 @@
+{
+  "name": "road-to-pim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A 2D space program in the browser: build rockets, reach orbit, land on Pim and go further",
+  "scripts": {
+    "build": "node rocket-builder/build.js",
+    "start": "npm run build && node tools/serve.js",
+    "site": "node website/build.js && node tools/serve.js 8080 website/dist",
+    "site:build": "node website/build.js",
+    "test": "node tools/test.js",
+    "test:browser": "node tools/test.js browser"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

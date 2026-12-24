@@ -1,0 +1,8 @@
+// How Cloudflare publishes the website: `npx wrangler deploy` builds it and uploads website/dist. See website/README.md.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "road-to-pim",
+  "compatibility_date": "2026-12-22",
+  "build": { "command": "node website/build.js" },
+  "assets": { "directory": "./website/dist", "not_found_handling": "404-page" }
+}

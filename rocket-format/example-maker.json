@@ -1,0 +1,23 @@
+{
+  "format": "rocket-design",
+  "version": 1,
+  "name": "Woodpecker",
+  "parts": [
+    {"id":"p1","type":"probe"},
+    {"id":"p2","type":"maker","parent":"p1","attach":"bottom"},
+    {"id":"p3","type":"tank-s2","parent":"p2","attach":"bottom"},
+    {"id":"p4","type":"engine-s-vac","parent":"p3","attach":"bottom"},
+    {"id":"p5","type":"decoupler-s","parent":"p4","attach":"bottom"},
+    {"id":"p6","type":"tank-s2","parent":"p5","attach":"bottom"},
+    {"id":"p7","type":"engine-s-vac","parent":"p6","attach":"bottom"},
+    {"id":"p8","type":"decoupler-s","parent":"p7","attach":"bottom"},
+    {"id":"p9","type":"tank-s4","parent":"p8","attach":"bottom"},
+    {"id":"p10","type":"tank-s4","parent":"p9","attach":"bottom"},
+    {"id":"p11","type":"engine-s","parent":"p10","attach":"bottom"},
+    {"id":"p12","type":"leg-s","parent":"p3","attach":"side","side":"left","offset":-0.8},
+    {"id":"p13","type":"leg-s","parent":"p3","attach":"side","side":"right","offset":-0.8},
+    {"id":"p14","type":"fin-s","parent":"p10","attach":"side","side":"left","offset":-0.7},
+    {"id":"p15","type":"fin-s","parent":"p10","attach":"side","side":"right","offset":-0.7}
+  ],
+  "stages": [["p11"],["p7","p8"],["p4","p5"]]
+}

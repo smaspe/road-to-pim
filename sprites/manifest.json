@@ -1,0 +1,2863 @@
+{
+ "version": 2,
+ "unitsPerMetre": 100,
+ "license": "Original work made for this game. No third-party art. See LICENSE.md.",
+ "world": {
+  "day": {
+   "high": "#5fb0ac",
+   "mid": "#a9d2ba",
+   "low": "#fbe3b0"
+  },
+  "dusk": {
+   "high": "#2f5f7c",
+   "mid": "#e08a5c",
+   "low": "#f8cf8e"
+  },
+  "space": {
+   "high": "#141a30",
+   "low": "#1b2440"
+  },
+  "star": "#fff6dc",
+  "home": {
+   "edge": "#b9c97a",
+   "ground": "#6f9e6b",
+   "deep": "#3d7568",
+   "hills": [
+    "#a9c7a4",
+    "#7fae92"
+   ]
+  },
+  "moon": {
+   "edge": "#fff6e0",
+   "ground": "#ddd2ba",
+   "deep": "#aba99f",
+   "hills": [
+    "#3f4a60",
+    "#6d7a86"
+   ]
+  },
+  "rusk": {
+   "edge": "#f3a67e",
+   "ground": "#d2653f",
+   "deep": "#a14438",
+   "hills": [
+    "#dd9c78",
+    "#b9604a"
+   ],
+   "sky": {
+    "high": "#a8586a",
+    "mid": "#e08a6c",
+    "low": "#f8cf9a"
+   }
+  },
+  "crumb": {
+   "edge": "#fff6e0",
+   "ground": "#e3c3a4",
+   "deep": "#bd9a92",
+   "hills": [
+    "#5f5566",
+    "#8f7b82"
+   ]
+  },
+  "orla": {
+   "sky": {
+    "high": "#c99a62",
+    "mid": "#efc88a",
+    "low": "#fbe6b4"
+   }
+  },
+  "sleet": {
+   "edge": "#fbfdf4",
+   "ground": "#cfe9df",
+   "deep": "#8fc6c4",
+   "hills": [
+    "#2f5f7c",
+    "#5795a4"
+   ]
+  }
+ },
+ "sprites": {
+  "pod-s": {
+   "file": "parts/pod-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -50,
+    120,
+    100
+   ],
+   "pixel": 5,
+   "name": "Thimble pod",
+   "w": 1.2,
+   "h": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "windows": [
+    [
+     0,
+     0.05
+    ]
+   ]
+  },
+  "pod-m": {
+   "file": "parts/pod-m.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -85,
+    240,
+    170
+   ],
+   "pixel": 5,
+   "name": "Kettle pod",
+   "w": 2.4,
+   "h": 1.7,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "windows": [
+    [
+     -0.65,
+     0.1
+    ],
+    [
+     0,
+     0.1
+    ],
+    [
+     0.65,
+     0.1
+    ]
+   ]
+  },
+  "probe": {
+   "file": "parts/probe.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -25,
+    120,
+    50
+   ],
+   "pixel": 5,
+   "name": "Pebble probe",
+   "w": 1.2,
+   "h": 0.5,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "chute-s": {
+   "file": "parts/chute-s.svg",
+   "group": "part",
+   "viewBox": [
+    -30,
+    -20,
+    60,
+    40
+   ],
+   "pixel": 5,
+   "name": "Thistle chute",
+   "w": 0.6,
+   "h": 0.4,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "chute-m": {
+   "file": "parts/chute-m.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -35,
+    120,
+    70
+   ],
+   "pixel": 5,
+   "name": "Dandelion chute",
+   "w": 1.2,
+   "h": 0.7,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "chute-side": {
+   "file": "parts/chute-side.svg",
+   "group": "part",
+   "viewBox": [
+    -20,
+    -40,
+    40,
+    80
+   ],
+   "pixel": 5,
+   "name": "Sycamore chute",
+   "w": 0.4,
+   "h": 0.8,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "tank-s1": {
+   "file": "parts/tank-s1.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -30,
+    120,
+    60
+   ],
+   "pixel": 5,
+   "name": "Pint tank",
+   "w": 1.2,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "tank-s2": {
+   "file": "parts/tank-s2.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -55,
+    120,
+    110
+   ],
+   "pixel": 5,
+   "name": "Quart tank",
+   "w": 1.2,
+   "h": 1.1,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "tank-s4": {
+   "file": "parts/tank-s4.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -100,
+    120,
+    200
+   ],
+   "pixel": 5,
+   "name": "Gallon tank",
+   "w": 1.2,
+   "h": 2,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "tank-m1": {
+   "file": "parts/tank-m1.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -60,
+    240,
+    120
+   ],
+   "pixel": 5,
+   "name": "Barrel tank",
+   "w": 2.4,
+   "h": 1.2,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "tank-m2": {
+   "file": "parts/tank-m2.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -110,
+    240,
+    220
+   ],
+   "pixel": 5,
+   "name": "Silo tank",
+   "w": 2.4,
+   "h": 2.2,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "engine-s-vac": {
+   "file": "parts/engine-s-vac.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -45,
+    120,
+    90
+   ],
+   "pixel": 5,
+   "name": "Ember engine",
+   "w": 1.2,
+   "h": 0.9,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 1.056
+  },
+  "engine-s": {
+   "file": "parts/engine-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -37.5,
+    120,
+    75
+   ],
+   "pixel": 5,
+   "name": "Hearth engine",
+   "w": 1.2,
+   "h": 0.75,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 0.792,
+   "bells": {
+    "at": [
+     -0.3,
+     0.3
+    ],
+    "w": 0.6
+   }
+  },
+  "engine-m-vac": {
+   "file": "parts/engine-m-vac.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -75,
+    240,
+    150
+   ],
+   "pixel": 5,
+   "name": "Beacon engine",
+   "w": 2.4,
+   "h": 1.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 2.112
+  },
+  "engine-m": {
+   "file": "parts/engine-m.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -62.5,
+    240,
+    125
+   ],
+   "pixel": 5,
+   "name": "Furnace engine",
+   "w": 2.4,
+   "h": 1.25,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 1.584,
+   "bells": {
+    "at": [
+     -0.75,
+     0,
+     0.75
+    ],
+    "w": 0.8
+   }
+  },
+  "engine-s-atom": {
+   "file": "parts/engine-s-atom.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -70,
+    120,
+    140
+   ],
+   "pixel": 5,
+   "name": "Kiln engine",
+   "w": 1.2,
+   "h": 1.4,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 1.056
+  },
+  "engine-s-ion": {
+   "file": "parts/engine-s-ion.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -35,
+    120,
+    70
+   ],
+   "pixel": 5,
+   "name": "Glimmer engine",
+   "w": 1.2,
+   "h": 0.7,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 1.056
+  },
+  "solid-s": {
+   "file": "parts/solid-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -130,
+    120,
+    260
+   ],
+   "pixel": 5,
+   "name": "Bonfire booster",
+   "w": 1.2,
+   "h": 2.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "exitWidth": 0.792
+  },
+  "decoupler-s": {
+   "file": "parts/decoupler-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -12.5,
+    120,
+    25
+   ],
+   "pixel": 5,
+   "name": "Snap ring",
+   "w": 1.2,
+   "h": 0.25,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "decoupler-m": {
+   "file": "parts/decoupler-m.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -17.5,
+    240,
+    35
+   ],
+   "pixel": 5,
+   "name": "Wide ring",
+   "w": 2.4,
+   "h": 0.35,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "decoupler-side": {
+   "file": "parts/decoupler-side.svg",
+   "group": "part",
+   "viewBox": [
+    -15,
+    -25,
+    30,
+    50
+   ],
+   "pixel": 5,
+   "name": "Side clamp",
+   "w": 0.3,
+   "h": 0.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "nose-s": {
+   "file": "parts/nose-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -40,
+    120,
+    80
+   ],
+   "pixel": 5,
+   "name": "Acorn nose",
+   "w": 1.2,
+   "h": 0.8,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "adapter": {
+   "file": "parts/adapter.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -35,
+    240,
+    70
+   ],
+   "pixel": 5,
+   "name": "Shoulder",
+   "w": 2.4,
+   "h": 0.7,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "dock-s": {
+   "file": "parts/dock-s.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -15,
+    120,
+    30
+   ],
+   "pixel": 5,
+   "name": "Handshake port",
+   "w": 1.2,
+   "h": 0.3,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "dock-chute": {
+   "file": "parts/dock-chute.svg",
+   "group": "part",
+   "viewBox": [
+    -30,
+    -25,
+    60,
+    50
+   ],
+   "pixel": 5,
+   "name": "Canopy port",
+   "w": 0.6,
+   "h": 0.5,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "dock-side": {
+   "file": "parts/dock-side.svg",
+   "group": "part",
+   "viewBox": [
+    -20,
+    -30,
+    40,
+    60
+   ],
+   "pixel": 5,
+   "name": "Side port",
+   "w": 0.4,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "puffer": {
+   "file": "parts/puffer.svg",
+   "group": "part",
+   "viewBox": [
+    -10,
+    -15,
+    20,
+    30
+   ],
+   "pixel": 5,
+   "name": "RCS thruster",
+   "w": 0.2,
+   "h": 0.3,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "room": {
+   "file": "parts/room.svg",
+   "group": "part",
+   "viewBox": [
+    -120,
+    -75,
+    240,
+    150
+   ],
+   "pixel": 5,
+   "name": "Burrow room",
+   "w": 2.4,
+   "h": 1.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "windows": [
+    [
+     -0.72,
+     0.2
+    ],
+    [
+     0.72,
+     0.2
+    ]
+   ]
+  },
+  "maker": {
+   "file": "parts/maker.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -50,
+    120,
+    100
+   ],
+   "pixel": 5,
+   "name": "Brewer",
+   "w": 1.2,
+   "h": 1,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "fin-s": {
+   "file": "parts/fin-s.svg",
+   "group": "part",
+   "viewBox": [
+    -30,
+    -30,
+    60,
+    60
+   ],
+   "pixel": 5,
+   "name": "Minnow fin",
+   "w": 0.6,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "fin-m": {
+   "file": "parts/fin-m.svg",
+   "group": "part",
+   "viewBox": [
+    -60,
+    -60,
+    120,
+    120
+   ],
+   "pixel": 5,
+   "name": "Marlin fin",
+   "w": 1.2,
+   "h": 1.2,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "leg-s": {
+   "file": "parts/leg-s.svg",
+   "group": "part",
+   "viewBox": [
+    -45,
+    -75,
+    90,
+    150
+   ],
+   "pixel": 5,
+   "name": "Heron leg",
+   "w": 0.9,
+   "h": 1.5,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "leg-m": {
+   "file": "parts/leg-m.svg",
+   "group": "part",
+   "viewBox": [
+    -80,
+    -120,
+    160,
+    240
+   ],
+   "pixel": 5,
+   "name": "Stork leg",
+   "w": 1.6,
+   "h": 2.4,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Drawn for the right-hand side. Mirror it for the left."
+  },
+  "flame-sea-1": {
+   "file": "scene/flame-sea-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 1,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "flame-sea-2": {
+   "file": "scene/flame-sea-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 2,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "flame-sea-3": {
+   "file": "scene/flame-sea-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 3,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "flame-sea-4": {
+   "file": "scene/flame-sea-4.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 4,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "flame-sea-5": {
+   "file": "scene/flame-sea-5.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 5,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "flame-sea-6": {
+   "file": "scene/flame-sea-6.svg",
+   "group": "effect",
+   "viewBox": [
+    -70,
+    0,
+    140,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 6,
+   "frames": 6,
+   "note": "Scale so that unitWidth equals the engine's exitWidth. Stretch the height with throttle."
+  },
+  "fire-ground-1": {
+   "file": "scene/fire-ground-1.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 1,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-ground-2": {
+   "file": "scene/fire-ground-2.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 2,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-ground-3": {
+   "file": "scene/fire-ground-3.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 3,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-ground-4": {
+   "file": "scene/fire-ground-4.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 4,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-ground-5": {
+   "file": "scene/fire-ground-5.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 5,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-ground-6": {
+   "file": "scene/fire-ground-6.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -100,
+    400,
+    105
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0,
+    0.9524
+   ],
+   "unitWidth": 400,
+   "frame": 6,
+   "frames": 6,
+   "note": "Flame that spreads along the ground, to the right. Mirror it for the left."
+  },
+  "fire-glow": {
+   "file": "scene/fire-glow.svg",
+   "group": "effect",
+   "viewBox": [
+    -250,
+    -250,
+    500,
+    500
+   ],
+   "pixel": 10,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Light around a flame, over whatever is behind it."
+  },
+  "flame-vac-1": {
+   "file": "scene/flame-vac-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -130,
+    0,
+    260,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 1,
+   "frames": 3,
+   "note": "For thin air and space. Scale as for flame-sea."
+  },
+  "flame-vac-2": {
+   "file": "scene/flame-vac-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -130,
+    0,
+    260,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 2,
+   "frames": 3,
+   "note": "For thin air and space. Scale as for flame-sea."
+  },
+  "flame-vac-3": {
+   "file": "scene/flame-vac-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -130,
+    0,
+    260,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 3,
+   "frames": 3,
+   "note": "For thin air and space. Scale as for flame-sea."
+  },
+  "flame-ion-1": {
+   "file": "scene/flame-ion-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -50,
+    0,
+    100,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 1,
+   "frames": 3,
+   "note": "For the ion engine. Thin and steady. Scale as for flame-sea."
+  },
+  "flame-ion-2": {
+   "file": "scene/flame-ion-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -50,
+    0,
+    100,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 2,
+   "frames": 3,
+   "note": "For the ion engine. Thin and steady. Scale as for flame-sea."
+  },
+  "flame-ion-3": {
+   "file": "scene/flame-ion-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -50,
+    0,
+    100,
+    400
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "unitWidth": 100,
+   "frame": 3,
+   "frames": 3,
+   "note": "For the ion engine. Thin and steady. Scale as for flame-sea."
+  },
+  "puff-1": {
+   "file": "scene/puff-1.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -30,
+    100,
+    60
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 0.6,
+   "anchor": [
+    0,
+    0.5
+   ],
+   "frame": 1,
+   "frames": 3,
+   "note": "Gas from a thruster, blowing to the right."
+  },
+  "puff-2": {
+   "file": "scene/puff-2.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -30,
+    100,
+    60
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 0.6,
+   "anchor": [
+    0,
+    0.5
+   ],
+   "frame": 2,
+   "frames": 3,
+   "note": "Gas from a thruster, blowing to the right."
+  },
+  "puff-3": {
+   "file": "scene/puff-3.svg",
+   "group": "effect",
+   "viewBox": [
+    0,
+    -30,
+    100,
+    60
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 0.6,
+   "anchor": [
+    0,
+    0.5
+   ],
+   "frame": 3,
+   "frames": 3,
+   "note": "Gas from a thruster, blowing to the right."
+  },
+  "smoke-1": {
+   "file": "scene/smoke-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Grow and fade it over its life."
+  },
+  "smoke-hot-1": {
+   "file": "scene/smoke-hot-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same puff in the light of the flame. Fade it into the grey one."
+  },
+  "smoke-2": {
+   "file": "scene/smoke-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Grow and fade it over its life."
+  },
+  "smoke-hot-2": {
+   "file": "scene/smoke-hot-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same puff in the light of the flame. Fade it into the grey one."
+  },
+  "smoke-3": {
+   "file": "scene/smoke-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Grow and fade it over its life."
+  },
+  "smoke-hot-3": {
+   "file": "scene/smoke-hot-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same puff in the light of the flame. Fade it into the grey one."
+  },
+  "explosion-1": {
+   "file": "scene/explosion-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 1,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "explosion-2": {
+   "file": "scene/explosion-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 2,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "explosion-3": {
+   "file": "scene/explosion-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 3,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "explosion-4": {
+   "file": "scene/explosion-4.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 4,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "explosion-5": {
+   "file": "scene/explosion-5.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 5,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "explosion-6": {
+   "file": "scene/explosion-6.svg",
+   "group": "effect",
+   "viewBox": [
+    -100,
+    -100,
+    200,
+    200
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "frame": 6,
+   "frames": 6,
+   "note": "Play once, about 80 ms a frame."
+  },
+  "reentry-glow": {
+   "file": "scene/reentry-glow.svg",
+   "group": "effect",
+   "viewBox": [
+    -90,
+    -30,
+    180,
+    260
+   ],
+   "pixel": 5,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.12
+   ],
+   "unitWidth": 100,
+   "note": "Origin is the leading face of the craft. Turn it so that up in the sprite is the direction of travel."
+  },
+  "debris-1": {
+   "file": "scene/debris-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -45,
+    -45,
+    90,
+    90
+   ],
+   "pixel": 5,
+   "w": 0.9,
+   "h": 0.9,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "debris-2": {
+   "file": "scene/debris-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -45,
+    -45,
+    90,
+    90
+   ],
+   "pixel": 5,
+   "w": 0.9,
+   "h": 0.9,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "debris-3": {
+   "file": "scene/debris-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -45,
+    -45,
+    90,
+    90
+   ],
+   "pixel": 5,
+   "w": 0.9,
+   "h": 0.9,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "canopy-pack": {
+   "file": "scene/canopy-pack.svg",
+   "group": "effect",
+   "viewBox": [
+    -40,
+    -65,
+    80,
+    75
+   ],
+   "pixel": 5,
+   "w": 0.8,
+   "h": 0.75,
+   "anchor": [
+    0.5,
+    0.8667
+   ],
+   "lines": [
+    [
+     0,
+     -0.03
+    ]
+   ],
+   "note": "The bundle on its way out. The game moves it away from the rocket."
+  },
+  "canopy-streamer": {
+   "file": "scene/canopy-streamer.svg",
+   "group": "effect",
+   "viewBox": [
+    -65,
+    -645,
+    130,
+    235
+   ],
+   "pixel": 5,
+   "w": 1.3,
+   "h": 2.35,
+   "anchor": [
+    0.5,
+    2.7447
+   ],
+   "lines": [
+    [
+     -0.08,
+     -4.23
+    ]
+   ],
+   "note": "Out at full length, still empty."
+  },
+  "canopy-bunched-1": {
+   "file": "scene/canopy-bunched-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -130,
+    -675,
+    260,
+    255
+   ],
+   "pixel": 5,
+   "w": 2.6,
+   "h": 2.55,
+   "anchor": [
+    0.5,
+    2.6471
+   ],
+   "lines": [
+    [
+     -0.71,
+     -4.33
+    ],
+    [
+     -0.05,
+     -4.33
+    ],
+    [
+     0.62,
+     -4.33
+    ]
+   ],
+   "note": "Held half folded. Swap with canopy-bunched-2."
+  },
+  "canopy-bunched-2": {
+   "file": "scene/canopy-bunched-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -125,
+    -681,
+    250,
+    261
+   ],
+   "pixel": 5,
+   "w": 2.5,
+   "h": 2.61,
+   "anchor": [
+    0.5,
+    2.6092
+   ],
+   "lines": [
+    [
+     -0.57,
+     -4.33
+    ],
+    [
+     0.06,
+     -4.33
+    ],
+    [
+     0.68,
+     -4.33
+    ]
+   ],
+   "note": "Held half folded."
+  },
+  "canopy-fill-1": {
+   "file": "scene/canopy-fill-1.svg",
+   "group": "effect",
+   "viewBox": [
+    -210,
+    -740,
+    420,
+    295
+   ],
+   "pixel": 5,
+   "w": 4.2,
+   "h": 2.95,
+   "anchor": [
+    0.5,
+    2.5085
+   ],
+   "lines": [
+    [
+     -1.65,
+     -4.58
+    ],
+    [
+     0,
+     -4.58
+    ],
+    [
+     1.65,
+     -4.58
+    ]
+   ],
+   "note": "Filling."
+  },
+  "canopy-fill-2": {
+   "file": "scene/canopy-fill-2.svg",
+   "group": "effect",
+   "viewBox": [
+    -300,
+    -810,
+    600,
+    335
+   ],
+   "pixel": 5,
+   "w": 6,
+   "h": 3.35,
+   "anchor": [
+    0.5,
+    2.4179
+   ],
+   "lines": [
+    [
+     -2.47,
+     -4.88
+    ],
+    [
+     0,
+     -4.88
+    ],
+    [
+     2.47,
+     -4.88
+    ]
+   ],
+   "note": "Filling."
+  },
+  "canopy-fill-3": {
+   "file": "scene/canopy-fill-3.svg",
+   "group": "effect",
+   "viewBox": [
+    -380,
+    -865,
+    760,
+    360
+   ],
+   "pixel": 5,
+   "w": 7.6,
+   "h": 3.6,
+   "anchor": [
+    0.5,
+    2.4028
+   ],
+   "lines": [
+    [
+     -3.2,
+     -5.18
+    ],
+    [
+     0,
+     -5.18
+    ],
+    [
+     3.2,
+     -5.18
+    ]
+   ],
+   "note": "Filling."
+  },
+  "canopy-open": {
+   "file": "scene/canopy-open.svg",
+   "group": "effect",
+   "viewBox": [
+    -455,
+    -905,
+    910,
+    375
+   ],
+   "pixel": 5,
+   "w": 9.1,
+   "h": 3.75,
+   "anchor": [
+    0.5,
+    2.4133
+   ],
+   "lines": [
+    [
+     -3.84,
+     -5.43
+    ],
+    [
+     0,
+     -5.43
+    ],
+    [
+     3.84,
+     -5.43
+    ]
+   ],
+   "note": "Full. For chute-s: scale by the square root of the drag area for others."
+  },
+  "launch-pad": {
+   "file": "scene/launch-pad.svg",
+   "group": "place",
+   "viewBox": [
+    -800,
+    -160,
+    1600,
+    160
+   ],
+   "pixel": 5,
+   "w": 16,
+   "h": 1.6,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "deck": 1.6,
+   "note": "The rocket stands on the deck, 1.6 m up. The dark opening is the flame trench."
+  },
+  "launch-tower": {
+   "file": "scene/launch-tower.svg",
+   "group": "place",
+   "viewBox": [
+    -160,
+    -1900,
+    450,
+    1900
+   ],
+   "pixel": 5,
+   "w": 4.5,
+   "h": 19,
+   "anchor": [
+    0.3556,
+    1
+   ],
+   "note": "Stands to the left of the rocket, arms reaching right."
+  },
+  "hangar": {
+   "file": "scene/hangar.svg",
+   "group": "place",
+   "viewBox": [
+    -1500,
+    -2000,
+    3000,
+    2000
+   ],
+   "pixel": 5,
+   "w": 30,
+   "h": 20,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "The assembly building, for the background."
+  },
+  "tracking-dish": {
+   "file": "scene/tracking-dish.svg",
+   "group": "place",
+   "viewBox": [
+    -450,
+    -1000,
+    900,
+    1000
+   ],
+   "pixel": 5,
+   "w": 9,
+   "h": 10,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "tree-round": {
+   "file": "scene/tree-round.svg",
+   "group": "place",
+   "viewBox": [
+    -200,
+    -500,
+    400,
+    500
+   ],
+   "pixel": 5,
+   "w": 4,
+   "h": 5,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "tree-pine": {
+   "file": "scene/tree-pine.svg",
+   "group": "place",
+   "viewBox": [
+    -150,
+    -650,
+    300,
+    650
+   ],
+   "pixel": 5,
+   "w": 3,
+   "h": 6.5,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "bush": {
+   "file": "scene/bush.svg",
+   "group": "place",
+   "viewBox": [
+    -120,
+    -110,
+    240,
+    110
+   ],
+   "pixel": 5,
+   "w": 2.4,
+   "h": 1.1,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "rock-grey": {
+   "file": "scene/rock-grey.svg",
+   "group": "place",
+   "viewBox": [
+    -120,
+    -140,
+    240,
+    140
+   ],
+   "pixel": 5,
+   "w": 2.4,
+   "h": 1.4,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "rock-rust": {
+   "file": "scene/rock-rust.svg",
+   "group": "place",
+   "viewBox": [
+    -140,
+    -190,
+    280,
+    190
+   ],
+   "pixel": 5,
+   "w": 2.8,
+   "h": 1.9,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "mesa": {
+   "file": "scene/mesa.svg",
+   "group": "place",
+   "viewBox": [
+    -700,
+    -600,
+    1400,
+    600
+   ],
+   "pixel": 5,
+   "w": 14,
+   "h": 6,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "Rusk. Stands on the ground, for the background."
+  },
+  "arch": {
+   "file": "scene/arch.svg",
+   "group": "place",
+   "viewBox": [
+    -450,
+    -700,
+    900,
+    700
+   ],
+   "pixel": 5,
+   "w": 9,
+   "h": 7,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "Rusk. A natural arch."
+  },
+  "rock-dust": {
+   "file": "scene/rock-dust.svg",
+   "group": "place",
+   "viewBox": [
+    -90,
+    -90,
+    180,
+    90
+   ],
+   "pixel": 5,
+   "w": 1.8,
+   "h": 0.9,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "Rusk. Dust lies on top of it."
+  },
+  "drill": {
+   "file": "scene/drill.svg",
+   "group": "place",
+   "viewBox": [
+    -15,
+    0,
+    30,
+    100
+   ],
+   "pixel": 5,
+   "w": 0.3,
+   "h": 1,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "note": "Stretch it downwards to any height. Put drill-tip at its lower end."
+  },
+  "drill-tip": {
+   "file": "scene/drill-tip.svg",
+   "group": "place",
+   "viewBox": [
+    -15,
+    0,
+    30,
+    30
+   ],
+   "pixel": 5,
+   "w": 0.3,
+   "h": 0.3,
+   "anchor": [
+    0.5,
+    0
+   ],
+   "note": "Goes at the lower end of drill."
+  },
+  "rock-ice": {
+   "file": "scene/rock-ice.svg",
+   "group": "place",
+   "viewBox": [
+    -110,
+    -130,
+    220,
+    130
+   ],
+   "pixel": 5,
+   "w": 2.2,
+   "h": 1.3,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "ice-spike": {
+   "file": "scene/ice-spike.svg",
+   "group": "place",
+   "viewBox": [
+    -130,
+    -440,
+    260,
+    440
+   ],
+   "pixel": 5,
+   "w": 2.6,
+   "h": 4.4,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "flag": {
+   "file": "scene/flag.svg",
+   "group": "place",
+   "viewBox": [
+    -75,
+    -240,
+    150,
+    240
+   ],
+   "pixel": 5,
+   "w": 1.5,
+   "h": 2.4,
+   "anchor": [
+    0.5,
+    1
+   ]
+  },
+  "astronaut-1-stand": {
+   "file": "scene/astronaut-1-stand.svg",
+   "group": "place",
+   "viewBox": [
+    -50,
+    -175,
+    100,
+    175
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-1-wave": {
+   "file": "scene/astronaut-1-wave.svg",
+   "group": "place",
+   "viewBox": [
+    -65,
+    -175,
+    130,
+    175
+   ],
+   "pixel": 5,
+   "w": 1.3,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-1-float": {
+   "file": "scene/astronaut-1-float.svg",
+   "group": "place",
+   "viewBox": [
+    -75,
+    -95,
+    150,
+    190
+   ],
+   "pixel": 5,
+   "w": 1.5,
+   "h": 1.9,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "In space. The origin is the chest."
+  },
+  "astronaut-2-stand": {
+   "file": "scene/astronaut-2-stand.svg",
+   "group": "place",
+   "viewBox": [
+    -50,
+    -175,
+    100,
+    175
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-2-wave": {
+   "file": "scene/astronaut-2-wave.svg",
+   "group": "place",
+   "viewBox": [
+    -65,
+    -175,
+    130,
+    175
+   ],
+   "pixel": 5,
+   "w": 1.3,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-2-float": {
+   "file": "scene/astronaut-2-float.svg",
+   "group": "place",
+   "viewBox": [
+    -75,
+    -95,
+    150,
+    190
+   ],
+   "pixel": 5,
+   "w": 1.5,
+   "h": 1.9,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "In space. The origin is the chest."
+  },
+  "astronaut-3-stand": {
+   "file": "scene/astronaut-3-stand.svg",
+   "group": "place",
+   "viewBox": [
+    -50,
+    -175,
+    100,
+    175
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-3-wave": {
+   "file": "scene/astronaut-3-wave.svg",
+   "group": "place",
+   "viewBox": [
+    -65,
+    -175,
+    130,
+    175
+   ],
+   "pixel": 5,
+   "w": 1.3,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "On the ground."
+  },
+  "astronaut-3-float": {
+   "file": "scene/astronaut-3-float.svg",
+   "group": "place",
+   "viewBox": [
+    -75,
+    -95,
+    150,
+    190
+   ],
+   "pixel": 5,
+   "w": 1.5,
+   "h": 1.9,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "In space. The origin is the chest."
+  },
+  "window-empty": {
+   "file": "scene/window-empty.svg",
+   "group": "place",
+   "viewBox": [
+    -30,
+    -30,
+    60,
+    60
+   ],
+   "pixel": 5,
+   "w": 0.6,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "A free seat."
+  },
+  "window-1": {
+   "file": "scene/window-1.svg",
+   "group": "place",
+   "viewBox": [
+    -30,
+    -30,
+    60,
+    60
+   ],
+   "pixel": 5,
+   "w": 0.6,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same face as in the cabin windows."
+  },
+  "window-2": {
+   "file": "scene/window-2.svg",
+   "group": "place",
+   "viewBox": [
+    -30,
+    -30,
+    60,
+    60
+   ],
+   "pixel": 5,
+   "w": 0.6,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same face as in the cabin windows."
+  },
+  "window-3": {
+   "file": "scene/window-3.svg",
+   "group": "place",
+   "viewBox": [
+    -30,
+    -30,
+    60,
+    60
+   ],
+   "pixel": 5,
+   "w": 0.6,
+   "h": 0.6,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The same face as in the cabin windows."
+  },
+  "window-dark": {
+   "file": "scene/window-dark.svg",
+   "group": "place",
+   "viewBox": [
+    -20,
+    -20,
+    40,
+    40
+   ],
+   "pixel": 5,
+   "w": 0.4,
+   "h": 0.4,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "A window of a room where nobody lives."
+  },
+  "astronaut": {
+   "file": "scene/astronaut.svg",
+   "group": "place",
+   "viewBox": [
+    -50,
+    -175,
+    100,
+    175
+   ],
+   "pixel": 5,
+   "w": 1,
+   "h": 1.75,
+   "anchor": [
+    0.5,
+    1
+   ],
+   "note": "The same as astronaut-1-stand."
+  },
+  "cloud-1": {
+   "file": "scene/cloud-1.svg",
+   "group": "place",
+   "viewBox": [
+    -450,
+    -320,
+    900,
+    400
+   ],
+   "pixel": 10,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "cloud-2": {
+   "file": "scene/cloud-2.svg",
+   "group": "place",
+   "viewBox": [
+    -650,
+    -460,
+    1300,
+    540
+   ],
+   "pixel": 10,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "cloud-3": {
+   "file": "scene/cloud-3.svg",
+   "group": "place",
+   "viewBox": [
+    -350,
+    -250,
+    700,
+    330
+   ],
+   "pixel": 10,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ]
+  },
+  "planet-home": {
+   "file": "scene/planet-home.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Turn this with the planet, then draw planet-shade on top, turned so that its bright side faces the sun."
+  },
+  "planet-moon": {
+   "file": "scene/planet-moon.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Turn this with the planet, then draw planet-shade on top, turned so that its bright side faces the sun."
+  },
+  "planet-crumb": {
+   "file": "scene/planet-crumb.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.4,
+   "note": "A small, lumpy moon. radius is its average. Use planet-crumb-shade on top, at the same angle, and not planet-shade."
+  },
+  "planet-crumb-shade": {
+   "file": "scene/planet-crumb-shade.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.4,
+   "note": "Lit from the left, for planet-crumb. It has the outline of planet-crumb, so it cannot turn on its own."
+  },
+  "ring-back": {
+   "file": "scene/ring-back.svg",
+   "group": "space",
+   "viewBox": [
+    -1104,
+    -304,
+    2208,
+    608
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitWidth": 1000,
+   "note": "Scale so that unitWidth equals the width of planet-gas, with the same centre. Draw before the planet."
+  },
+  "ring-front": {
+   "file": "scene/ring-front.svg",
+   "group": "space",
+   "viewBox": [
+    -1104,
+    -304,
+    2208,
+    608
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "unitWidth": 1000,
+   "note": "Scale so that unitWidth equals the width of planet-gas, with the same centre. Draw after the planet and its shade."
+  },
+  "planet-rust": {
+   "file": "scene/planet-rust.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Turn this with the planet, then draw planet-shade on top, turned so that its bright side faces the sun."
+  },
+  "planet-ice": {
+   "file": "scene/planet-ice.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Turn this with the planet, then draw planet-shade on top, turned so that its bright side faces the sun."
+  },
+  "planet-gas": {
+   "file": "scene/planet-gas.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Turn this with the planet, then draw planet-shade on top, turned so that its bright side faces the sun."
+  },
+  "planet-shade": {
+   "file": "scene/planet-shade.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.5,
+   "note": "Lit from the left at angle 0. Same size as the planet under it."
+  },
+  "star-sun": {
+   "file": "scene/star-sun.svg",
+   "group": "space",
+   "viewBox": [
+    -500,
+    -500,
+    1000,
+    1000
+   ],
+   "pixel": 8,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "radius": 0.33,
+   "note": "radius is the disc without its rays, as a share of the width."
+  },
+  "icon-prograde": {
+   "file": "scene/icon-prograde.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Direction of travel."
+  },
+  "icon-retrograde": {
+   "file": "scene/icon-retrograde.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Against the direction of travel."
+  },
+  "icon-radial-out": {
+   "file": "scene/icon-radial-out.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Away from the planet."
+  },
+  "icon-radial-in": {
+   "file": "scene/icon-radial-in.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Towards the planet."
+  },
+  "icon-burn": {
+   "file": "scene/icon-burn.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "A planned burn."
+  },
+  "icon-target": {
+   "file": "scene/icon-target.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The chosen target."
+  },
+  "icon-target-ship": {
+   "file": "scene/icon-target-ship.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "The ship to meet."
+  },
+  "icon-base": {
+   "file": "scene/icon-base.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "A base on the ground. The bottom edge marks the spot."
+  },
+  "icon-port": {
+   "file": "scene/icon-port.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "A docking port."
+  },
+  "icon-highest": {
+   "file": "scene/icon-highest.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Highest point of the orbit. Its tip marks the spot."
+  },
+  "icon-lowest": {
+   "file": "scene/icon-lowest.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Lowest point of the orbit. Its tip marks the spot."
+  },
+  "icon-ship": {
+   "file": "scene/icon-ship.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Your rocket on the map. Points up."
+  },
+  "icon-engine": {
+   "file": "scene/icon-engine.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Stage list."
+  },
+  "icon-decoupler": {
+   "file": "scene/icon-decoupler.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Stage list."
+  },
+  "icon-chute": {
+   "file": "scene/icon-chute.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Stage list."
+  },
+  "icon-chute-packed": {
+   "file": "scene/icon-chute-packed.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Stage list: a parachute folded on top of its pod."
+  },
+  "icon-chute-down": {
+   "file": "scene/icon-chute-down.svg",
+   "group": "icon",
+   "viewBox": [
+    -32,
+    -32,
+    64,
+    64
+   ],
+   "pixel": 4,
+   "w": null,
+   "h": null,
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "note": "Stage list: a parachute lying on the ground."
+  }
+ }
+}

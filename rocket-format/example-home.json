@@ -1,0 +1,24 @@
+{
+  "format": "rocket-design",
+  "version": 1,
+  "name": "Aviary",
+  "parts": [
+    {"id":"p1","type":"probe"},
+    {"id":"p2","type":"dock-s","parent":"p1","attach":"top"},
+    {"id":"p3","type":"room","parent":"p1","attach":"bottom","crew":2},
+    {"id":"p4","type":"tank-m1","parent":"p3","attach":"bottom"},
+    {"id":"p5","type":"engine-s-vac","parent":"p4","attach":"bottom"},
+    {"id":"p6","type":"decoupler-m","parent":"p5","attach":"bottom"},
+    {"id":"p7","type":"tank-m1","parent":"p6","attach":"bottom"},
+    {"id":"p8","type":"tank-m1","parent":"p7","attach":"bottom"},
+    {"id":"p9","type":"tank-m1","parent":"p8","attach":"bottom"},
+    {"id":"p10","type":"engine-m","parent":"p9","attach":"bottom"},
+    {"id":"p11","type":"dock-side","parent":"p4","attach":"side","side":"left","offset":-0.2},
+    {"id":"p12","type":"dock-side","parent":"p4","attach":"side","side":"right","offset":-0.2},
+    {"id":"p13","type":"puffer","parent":"p4","attach":"side","side":"left","offset":0.4},
+    {"id":"p14","type":"puffer","parent":"p4","attach":"side","side":"right","offset":0.4},
+    {"id":"p15","type":"fin-s","parent":"p9","attach":"side","side":"left","offset":-0.3},
+    {"id":"p16","type":"fin-s","parent":"p9","attach":"side","side":"right","offset":-0.3}
+  ],
+  "stages": [["p10"],["p5","p6"]]
+}

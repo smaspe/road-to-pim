@@ -1,0 +1,31 @@
+{
+  "format": "rocket-design",
+  "version": 1,
+  "name": "Boosted starter",
+  "parts": [
+    {"id": "p1", "type": "pod-s"},
+    {"id": "p2", "type": "chute-s", "parent": "p1", "attach": "top"},
+    {"id": "p3", "type": "decoupler-s", "parent": "p1", "attach": "bottom"},
+    {"id": "p4", "type": "tank-s2", "parent": "p3", "attach": "bottom"},
+    {"id": "p5", "type": "engine-s-vac", "parent": "p4", "attach": "bottom"},
+    {"id": "p6", "type": "decoupler-s", "parent": "p5", "attach": "bottom"},
+    {"id": "p7", "type": "tank-s4", "parent": "p6", "attach": "bottom"},
+    {"id": "p8", "type": "tank-s4", "parent": "p7", "attach": "bottom"},
+    {"id": "p9", "type": "engine-s", "parent": "p8", "attach": "bottom"},
+    {"id": "p10", "type": "fin-s", "parent": "p8", "attach": "side", "side": "left", "offset": -0.7},
+    {"id": "p11", "type": "fin-s", "parent": "p8", "attach": "side", "side": "right", "offset": -0.7},
+    {"id": "p12", "type": "decoupler-side", "parent": "p7", "attach": "side", "side": "left", "offset": 0},
+    {"id": "p13", "type": "solid-s", "parent": "p12", "attach": "side", "side": "left", "offset": -0.3},
+    {"id": "p14", "type": "nose-s", "parent": "p13", "attach": "top"},
+    {"id": "p15", "type": "decoupler-side", "parent": "p7", "attach": "side", "side": "right", "offset": 0},
+    {"id": "p16", "type": "solid-s", "parent": "p15", "attach": "side", "side": "right", "offset": -0.3},
+    {"id": "p17", "type": "nose-s", "parent": "p16", "attach": "top"}
+  ],
+  "stages": [
+    ["p9", "p13", "p16"],
+    ["p12", "p15"],
+    ["p6", "p5"],
+    ["p3"],
+    ["p2"]
+  ]
+}

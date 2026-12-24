@@ -1,0 +1,72 @@
+/* The page climbs from the ground to the far worlds. Every colour is one of the sprites' own (WORLD in sprites/src/pixel.js),
+   and --m is the size of one metre in the pictures that stand on the ground: a multiple of 20 px keeps them sharp. */
+*{box-sizing:border-box;min-width:0}
+:root{--space:#141a30;--space-low:#1b2440;--bone:#ddd2ba;--hull:#fbf6ea;--ink:#1d2a30;--gold:#ffb02e;--deep:#3d7568;--m:140px}
+html{color-scheme:light;background:var(--space)}
+body{margin:0;font:500 18px/1.5 Barlow,"Segoe UI",sans-serif;color:var(--ink);overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,dt,.worlds b{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4vw,50px);text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wide{width:min(1240px,100% - 2*max(20px,5vw));margin-inline:auto}
+[src*="art/"],.moon{image-rendering:pixelated}
+
+.hero{position:relative;color:#fff;min-height:min(100svh,900px);display:flex;align-items:center;padding:48px 0 calc(74px + 40px);
+  background:linear-gradient(#6f9e6b,#6f9e6b) 0 calc(100% - 40px)/100% 28px no-repeat,linear-gradient(#b9c97a,#b9c97a) 0 calc(100% - 68px)/100% 6px no-repeat,linear-gradient(var(--deep),var(--deep)) 0 100%/100% 40px no-repeat,
+  linear-gradient(var(--space) 0%,var(--space-low) 30%,#2f5f7c 62%,#e08a5c calc(100% - 110px),#f8cf8e calc(100% - 74px))}
+.hero .wide{position:relative;z-index:1}
+h1{font-size:clamp(46px,7vw,92px);display:flex;align-items:center;gap:.22em;letter-spacing:-.01em}
+h1 img{width:1.1em;height:1.1em;flex:none}
+.lead{font-size:clamp(20px,1.9vw,25px);line-height:1.4;max-width:24em;margin:22px 0 30px}
+.moon{position:absolute;right:7%;top:8%;width:250px}
+.pad{position:absolute;right:max(6vw,(100vw - 1240px)/2);bottom:74px;display:flex;align-items:flex-end;gap:calc(var(--m)*.35)}
+.ship{height:calc(var(--m)*2.75)}.wave{width:calc(var(--m)*1.3)}
+
+.play{display:inline-block;background:var(--gold);color:var(--ink);font:700 24px/1 "Barlow Semi Condensed",Barlow,sans-serif;text-decoration:none;padding:19px 30px 20px;border-radius:14px}
+.play:hover{background:#ffc460}
+.needs{margin-top:16px;max-width:34em;font-size:17px}.hero .needs{max-width:23em}
+.phone{display:none;max-width:26em}
+
+section{padding:clamp(56px,8vw,112px) 0;position:relative}
+.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:clamp(28px,4.5vw,72px);align-items:center}
+.side p{margin-top:16px;max-width:34em}
+.shot{width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 5px var(--hull)}
+.turn{grid-template-columns:minmax(0,9fr) minmax(0,5fr)}.turn>:first-child{order:2}
+.ground{background:var(--deep);color:#fff}
+.day{background:#a9d2ba}
+.space{background:var(--space);color:#fff}
+.moonland{background:var(--bone)}
+.ways{background:var(--hull)}
+/* Each land ends in a stepped skyline, drawn by build.js. It hangs over the band above it. */
+.day::before,.space::before,.far::before,.ways::before,.moonland::before{content:"";position:absolute;inset:-47px 0 auto;height:48px;background:repeat-x 50% 100%/960px 48px;image-rendering:pixelated;pointer-events:none}
+.day::before{background-image:url(art/ridge-day.svg)}.space::before{background-image:url(art/ridge-space.svg)}.moonland::before{background-image:url(art/ridge-moon.svg)}.ways::before{background-image:url(art/ridge-hull.svg)}
+.day,.space{padding-bottom:calc(clamp(56px,8vw,112px) + 40px)}.moonland{padding-bottom:calc(clamp(56px,8vw,112px) + 40px)}
+
+.space:not(.far){padding-bottom:calc(192px + 60px)}
+.pim{--m:80px;position:absolute;right:max(20px,5vw,(100vw - 1240px)/2);bottom:14px;display:flex;align-items:flex-end;gap:calc(var(--m)*.4)}
+.pim img:nth-child(1){width:calc(var(--m)*2.4)}.pim img:nth-child(2){width:calc(var(--m)*1.5)}.pim img:nth-child(3){width:calc(var(--m)*1.3)}
+
+.worlds{list-style:none;padding:0;margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px 20px;text-align:center}
+.worlds li{display:grid;justify-items:center;align-content:end;line-height:1.3}
+.worlds img{width:92px}.worlds li>img,.worlds i{margin-bottom:16px}
+.worlds li:nth-child(2) img{width:52px}.worlds li:nth-child(3) img{width:76px}.worlds li:nth-child(4) img{width:30px}.worlds li:nth-child(6) img{width:56px}
+.worlds i{position:relative;display:block;width:112px;height:112px}.worlds i img{position:absolute;inset:0;margin:auto;width:112px}.worlds i img:not(:nth-child(2)){width:247px;max-width:none;left:-68px}
+.worlds b{font-size:24px}.worlds span{font-size:16px;color:#d5def2}
+
+.ways dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4.5vw,72px);margin:32px 0 44px}
+.ways dt{font-size:28px}.ways dd{margin:8px 0 0}
+
+.lost{background:var(--space);color:#fff;min-height:100svh;display:grid;align-items:center}.lost .wide{padding:40px 0}.lost img{width:130px;margin-bottom:28px}
+
+@media(max-width:1250px){:root{--m:100px}}
+@media(max-width:900px){:root{--m:80px}
+  .side,.turn{grid-template-columns:minmax(0,1fr)}.turn>:first-child{order:0}
+  .hero{align-items:flex-start;padding-top:40px;--moon:125px;padding-bottom:calc(var(--m)*2.4 + var(--moon) + 74px + 28px);min-height:0}
+  .moon{top:auto;bottom:calc(74px + var(--m)*2.4);right:auto;left:6vw;width:var(--moon)}.pad{right:6vw}
+  .worlds{grid-template-columns:repeat(3,minmax(0,1fr))}.ways dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){:root,.pim{--m:60px}.worlds{gap:32px 8px}.worlds i{transform:scale(.8);transform-origin:50% 100%}}
+/* A phone or a tablet can't play, so it gets told so in place of the button. */
+@media(hover:none) and (pointer:coarse){.go,.hero .needs,.ways .needs{display:none}.phone{display:block}}

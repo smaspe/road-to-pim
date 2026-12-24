@@ -1,0 +1,31 @@
+{
+  "format": "rocket-design",
+  "version": 1,
+  "name": "Rookery",
+  "parts": [
+    {"id":"p1","type":"probe"},
+    {"id":"p2","type":"dock-s","parent":"p1","attach":"top"},
+    {"id":"p3","type":"tank-s2","parent":"p1","attach":"bottom"},
+    {"id":"p4","type":"dock-s","parent":"p3","attach":"bottom"},
+    {"id":"p5","type":"decoupler-s","parent":"p4","attach":"bottom"},
+    {"id":"p6","type":"tank-s2","parent":"p5","attach":"bottom"},
+    {"id":"p7","type":"engine-s-vac","parent":"p6","attach":"bottom"},
+    {"id":"p8","type":"decoupler-s","parent":"p7","attach":"bottom"},
+    {"id":"p9","type":"tank-s4","parent":"p8","attach":"bottom"},
+    {"id":"p10","type":"tank-s4","parent":"p9","attach":"bottom"},
+    {"id":"p11","type":"engine-s","parent":"p10","attach":"bottom"},
+    {"id":"p12","type":"dock-side","parent":"p3","attach":"side","side":"left","offset":0},
+    {"id":"p13","type":"dock-side","parent":"p3","attach":"side","side":"right","offset":0},
+    {"id":"p14","type":"puffer","parent":"p3","attach":"side","side":"left","offset":0.4},
+    {"id":"p15","type":"puffer","parent":"p3","attach":"side","side":"right","offset":0.4},
+    {"id":"p16","type":"puffer","parent":"p3","attach":"side","side":"left","offset":-0.4},
+    {"id":"p17","type":"puffer","parent":"p3","attach":"side","side":"right","offset":-0.4},
+    {"id":"p18","type":"fin-s","parent":"p10","attach":"side","side":"left","offset":-0.7},
+    {"id":"p19","type":"fin-s","parent":"p10","attach":"side","side":"right","offset":-0.7}
+  ],
+  "stages": [
+    ["p11"],
+    ["p7","p8"],
+    ["p5"]
+  ]
+}
