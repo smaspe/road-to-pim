@@ -25,7 +25,8 @@ html = put(html, '</title>', `</title>\n<link rel="icon" type="image/svg+xml" hr
 html = put(html, '<script src="../rocket-format/rocket-core.js"></script>', `<script>\n${safe(read(here('../rocket-format/rocket-core.js')))}</script>`);
 html = put(html, '<script src="rocket-edit.js"></script>', `<script>\n${safe(read(here('rocket-edit.js')))}</script>`);
 html = put(html, '<script>window.SPRITES = {}; window.SAMPLES = [];</script>', `<script>window.SPRITES = ${JSON.stringify(sprites)};\nwindow.PANES = ${JSON.stringify(panes)};\nwindow.MOON = 'data:image/svg+xml;base64,${Buffer.from(moon).toString('base64')}';\nwindow.SAMPLES = ${JSON.stringify(samples).replace(/</g, '\\u003c')};</script>`);
-html = put(html, '<script src="app.js"></script>', `${embed.builder}\n<script>\n${safe(read(here('app.js')))}</script>\n${['voices', 'score', 'sound', 'builder-sound'].map(f => `<script>\n${safe(read(here(`../sound/${f}.js`)))}</script>`).join('\n')}`);
+const centre = require('../space-centre/embed.js'); // the space centre, which career-ui.js opens
+html = put(html, '<script src="app.js"></script>', `${centre}${embed.builder}\n<script>\n${safe(read(here('app.js')))}</script>\n${['voices', 'score', 'sound', 'builder-sound'].map(f => `<script>\n${safe(read(here(`../sound/${f}.js`)))}</script>`).join('\n')}`);
 fs.mkdirSync(here('dist'), { recursive: true });
 fs.writeFileSync(here('dist/index.html'), html);
 require('child_process').execFileSync(process.execPath, [here('../flight/build.js')], { stdio: 'inherit' });

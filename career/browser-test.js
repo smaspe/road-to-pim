@@ -8,7 +8,7 @@ const shots = process.argv[2] || '/tmp', dist = path.join(process.env.GAME_ROOT 
   const shot = n => p.screenshot({ path: `${shots}/${n}.png` }), key = k => p.keyboard.press(k), bar = () => p.locator('#career-bar').innerText();
   await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForTimeout(500); await shot('c1-start');
   // A new career: five parts open, and only those are listed.
-  await p.click('[data-do=new]'); await p.waitForTimeout(300); await shot('c2-builder');
+  await p.click('[data-do=new]'); await p.click('[data-house=hall]'); await p.waitForTimeout(300); await shot('c2-builder');
   assert.equal(await p.locator('.tiles button').count(), 5);
   assert.equal(await p.inputValue('#name'), 'Sparrow');
   await p.click('[data-group=Tanks]'); assert(!await p.locator('#widths').isVisible(), 'a width switch with one width'); await shot('c2b-tanks');
@@ -49,16 +49,16 @@ const shots = process.argv[2] || '/tmp', dist = path.join(process.env.GAME_ROOT 
   // A rocket with locked parts opens but does not launch.
   await p.click('#openlist'); await p.locator('#samples .open').first().click(); await p.click('#launch'); assert.match(await p.locator('#toast').innerText(), /Not unlocked yet: Quart tank/);
   // Copy it, start over, load it back.
-  await p.click('#mainmenu'); await p.waitForTimeout(200); await shot('c10-menu');
+  await p.click('#mainmenu'); await p.click('#career [data-do=menu]'); await p.waitForTimeout(200); await shot('c10-menu');
   await p.click('[data-do=copy]'); const text = await p.inputValue('#career-text'); await p.click('#career-box .row button:last-child');
-  await p.click('[data-do=restart]'); await p.click('#career-box .main'); assert.equal(await p.locator('.tiles button').count(), 5);
-  await p.click('#mainmenu'); await p.click('[data-do=load]'); await p.fill('#career-text', 'nope'); await p.click('#career-box .main'); assert.match(await p.locator('#career-box .bad').innerText(), /not a career/);
-  await p.fill('#career-text', text); await p.click('#career-box .main'); await p.click('[data-do=build]'); assert.equal(await bar(), before);
+  await p.click('[data-do=restart]'); await p.click('#career-box .main'); await p.click('[data-house=hall]'); assert.equal(await p.locator('.tiles button').count(), 5);
+  await p.click('#mainmenu'); await p.click('#career [data-do=menu]'); await p.click('[data-do=load]'); await p.fill('#career-text', 'nope'); await p.click('#career-box .main'); assert.match(await p.locator('#career-box .bad').innerText(), /not a career/);
+  await p.fill('#career-text', text); await p.click('#career-box .main'); await p.click('[data-house=hall]'); assert.equal(await bar(), before);
   // Sandbox: everything open, nothing earned, no goals in flight.
-  await p.click('#mainmenu'); await p.click('[data-do=sandbox]'); assert.equal(await p.locator('.tiles button').count(), await p.evaluate(() => Object.keys(RocketCore.PARTS).length));
+  await p.click('#mainmenu'); await p.click('#career [data-do=menu]'); await p.click('[data-do=sandbox]'); await p.click('[data-house=hall]'); assert.equal(await p.locator('.tiles button').count(), await p.evaluate(() => Object.keys(RocketCore.PARTS).length));
   const g = await fly(); await key('Space'); await p.waitForTimeout(2500); assert(!await g.locator('#goals').isVisible()); assert.equal(await g.evaluate(() => window.flight.log), null);
   await key('p'); await p.waitForTimeout(150); await key('b'); await p.waitForTimeout(300);
-  assert(!await p.locator('#career-bar').isVisible()); await p.click('#mainmenu'); assert(await p.locator('[data-do=flight]').isVisible()); await p.click('[data-do=continue]'); await p.click('[data-do=build]'); assert.equal(await bar(), before);
+  assert(!await p.locator('#career-bar').isVisible()); await p.click('#mainmenu'); assert(await p.locator('[data-do=flight]').isVisible()); await p.click('#career [data-do=menu]'); assert(await p.locator('[data-do=flight]').isVisible()); await p.click('[data-do=continue]'); await p.click('[data-house=hall]'); assert.equal(await bar(), before);
   // The end: the last headline finishes the career, in the flight and in the tree.
   await p.evaluate(() => { const s = JSON.parse(localStorage['rocket-career:state']); localStorage['rocket-career:state'] = JSON.stringify({ ...s, earned: Career.CHAPTERS.map(c => c.goal).filter(g => g !== 'orbitcrew'), flights: 13, played: 9000 }); }); await p.reload(); await p.waitForTimeout(400);
   await p.evaluate(() => Builder.open(Career.example('start').design)); const h = await fly(); await p.waitForTimeout(300); await key('Space'); await ff(h, s => s.alt > 5200); await key('x');

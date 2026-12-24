@@ -7,7 +7,7 @@ const dist = path.join(process.env.GAME_ROOT || path.join(__dirname, '..'), 'roc
     const p = await (await b.newContext({ viewport: { width: 1280, height: 760 } })).newPage(); p.on('pageerror', e => bad.push(name + ': ' + e.message));
     const frame = async () => { await p.waitForSelector('#flight:not([hidden])'); return p.frames().find(x => /flight\.html/.test(x.url())); };
     const earned = () => p.evaluate(() => JSON.parse(localStorage['rocket-career:state'] || '{"earned":[]}').earned);
-    await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForTimeout(300); await p.click(`[data-do=${first}]`);
+    await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForTimeout(300); await p.click(`[data-do=${first}]`); await p.click('[data-house=hall]');
     if (first === 'sandbox') await p.evaluate(() => Builder.open(Career.example('start').design));
     await p.click('#launch'); await (await frame()).waitForFunction(() => window.flight); await p.waitForTimeout(300); await p.keyboard.press('Space'); await p.waitForTimeout(3800); // long enough to be saved
     if (first === 'new') { for (let i = 0; i < 60 && !(await earned()).length; i++) await p.waitForTimeout(100); assert.deepEqual(await earned(), ['liftoff'], name); } // a busy machine flies slower than the clock
@@ -18,7 +18,7 @@ const dist = path.join(process.env.GAME_ROOT || path.join(__dirname, '..'), 'roc
     await f.evaluate(() => { for (let i = 0; i < 3000 && window.flight.alt < 5500; i++) window.flight.advance(1 / 60); }); await p.waitForTimeout(300);
     assert.equal((await earned()).includes('air5') && !before.includes('air5'), pays, name + ': reward'); if (!pays) assert.deepEqual(await earned(), before);
   };
-  const reload = async p => { await p.reload(); await p.waitForTimeout(400); }, menu = async (p, go) => { await p.click('#mainmenu'); await p.click(`[data-do=${go}]`); if (go === 'restart') await p.click('#career-box .main'); };
+  const reload = async p => { await p.reload(); await p.waitForTimeout(400); }, menu = async (p, go) => { await p.click('#mainmenu'); await p.click('#career [data-do=menu]'); await p.click(`[data-do=${go}]`); if (go === 'restart') await p.click('#career-box .main'); await p.click('[data-house=hall]'); };
   await Promise.all([
     play('career, reloaded', 'new', reload, true),
     play('career, then sandbox', 'new', async p => { await reload(p); await menu(p, 'sandbox'); }, false),

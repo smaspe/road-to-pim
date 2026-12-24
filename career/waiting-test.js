@@ -11,6 +11,7 @@ const { chromium } = require('../tools/browser.js');
     me.frame = async () => { await me.p.waitForSelector('#flight:not([hidden])'); const f = me.p.frames().find(x => /flight\.html/.test(x.url())); await f.waitForFunction(() => window.flight); await me.p.waitForTimeout(400); return f; };
     me.shot = n => out && me.p.screenshot({ path: `${out}/w-${n}.png` });
     me.offers = async () => (await me.p.locator('[data-do=flight],[data-do=lesson]').allInnerTexts()).map(t => t.replace(/\s+/g, ' '));
+    me.start = async () => { await me.p.click('#career.base [data-do=menu]'); await me.p.waitForSelector('#career.start'); }; // a flight leads back to the space centre
     me.kept = () => me.p.waitForTimeout(3300); // the flight is saved every three seconds
     await me.visit(); return me;
   };
@@ -18,12 +19,12 @@ const { chromium } = require('../tools/browser.js');
   const both = async () => {
     const me = await player(); assert.deepEqual(await me.offers(), []);
     // A rocket on the pad, and then in the air
-    await me.p.click('[data-do=sandbox]'); await me.p.click('#launch'); let f = await me.frame(); await f.evaluate(() => window.toMenu()); await me.p.waitForTimeout(300);
+    await me.p.click('[data-do=sandbox]'); await me.p.click('[data-house=hall]'); await me.p.click('#launch'); let f = await me.frame(); await f.evaluate(() => window.toMenu()); await me.start();
     assert.match((await me.offers())[0], /^Back to your flight: Two-stage starter On the launch pad\. Sandbox, just now\.$/);
     await me.p.click('[data-do=flight]'); await me.p.waitForTimeout(300); assert(!await f.evaluate(() => Coach.holding), 'nothing to say on the pad'); await me.p.keyboard.press('Space'); await me.kept(); await me.visit(); await me.shot('1-flight');
     assert.match((await me.offers()).join(), /^Back to your flight: Two-stage starter Climbing from Loam, [\d.,]+ k?m up\. Sandbox, just now\.$/);
     await me.p.click('[data-do=flight]'); f = await me.frame(); assert.match(await f.locator('#card').innerText(), /Paused\s+Sandbox flight: Two-stage starter\s+Climbing from Loam/); { const card = (await f.locator('#card').innerText()).match(/([\d.,]+ k?m) up/)[1], desk = `${await f.locator('#alt').innerText()} ${await f.locator('#altunit').innerText()}`; assert.equal(card, desk, 'the card and the desk disagree about the height'); } await me.shot('2-back'); const t = await f.evaluate(() => flight.t); await me.p.waitForTimeout(300); assert.equal(await f.evaluate(() => flight.t), t, 'time runs before the player is ready');
-    await f.click('#tomenu'); await me.p.waitForTimeout(300);
+    await f.click('#tomenu'); await me.start();
     // A tutorial, two steps in, and the page is closed
     await me.p.click('[data-do=lessons]'); await me.p.click('[data-lesson=takeoff]'); f = await me.frame(); await me.p.keyboard.press('Enter'); await me.p.waitForTimeout(400); await me.p.keyboard.press('Space');
     for (let i = 0; i < 60 && await f.evaluate(() => Coach.goal?.id !== 'lean'); i++) { await f.evaluate(() => { if (!Coach.holding) for (let i = 0; i < 60 && flight.alt < 900; i++) flight.advance(1 / 60); else document.querySelector('#cardkeys button').click(); }); await me.p.waitForTimeout(150); }
@@ -35,10 +36,10 @@ const { chromium } = require('../tools/browser.js');
     await me.p.click('[data-do=flight]'); f = await me.frame(); assert(Math.abs(await f.evaluate(() => flight.t) - t) < 0.1, 'the real flight moved on');
     // A crash leaves nothing to go back to, but the way out still works, also from the pause
     await me.p.keyboard.press('p'); await me.p.waitForTimeout(300); await f.evaluate(() => { const v = flight.vessel, r = Math.hypot(v.x, v.y), k = (Physics.groundAt(flight.body, v.x, v.y, flight.t) + 200) / r; v.x *= k; v.y *= k; v.vx = -v.x / 1000; v.vy = -v.y / 1000; flight.changed(); }); await f.waitForFunction(() => flight.over); await me.p.keyboard.press('p'); await me.p.waitForTimeout(500);
-    if (await f.evaluate(() => Coach.holding)) { assert.match(await f.locator('#card').innerText(), /The flight is over/); await f.click('#tomenu'); } else await f.evaluate(() => window.toMenu()); await me.p.waitForTimeout(300); assert.deepEqual(await me.offers(), [], 'a crashed flight is offered');
+    if (await f.evaluate(() => Coach.holding)) { assert.match(await f.locator('#card').innerText(), /The flight is over/); await f.click('#tomenu'); } else await f.evaluate(() => window.toMenu()); await me.start(); assert.deepEqual(await me.offers(), [], 'a crashed flight is offered');
     // The same words in a career
-    await me.p.click('[data-do=new]'); await me.p.click('#launch'); f = await me.frame(); await me.p.keyboard.press('Space'); await me.kept(); await f.evaluate(() => window.toMenu()); await me.p.waitForTimeout(300); assert.match((await me.offers())[0], /Sparrow .*Career, just now/);
-    await me.p.click('[data-do=restart]'); await me.p.click('#career-box .main'); await me.p.waitForTimeout(300); await me.p.click('#mainmenu'); assert.match((await me.offers())[0], /Sparrow .*From an earlier career, just now/);
+    await me.p.click('[data-do=new]'); await me.p.click('[data-house=hall]'); await me.p.click('#launch'); f = await me.frame(); await me.p.keyboard.press('Space'); await me.kept(); await f.evaluate(() => window.toMenu()); await me.start(); assert.match((await me.offers())[0], /Sparrow .*Career, just now/);
+    await me.p.click('[data-do=restart]'); await me.p.click('#career-box .main'); await me.start(); assert.match((await me.offers())[0], /Sparrow .*From an earlier career, just now/);
   };
 
   // Every tutorial comes back as it was. Along the way: the words for every kind of place

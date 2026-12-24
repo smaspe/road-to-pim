@@ -10,7 +10,7 @@ Effects and music for the whole game. Everything is made on the spot with the br
 | `flight-sound.js` | `FlightSound`: watches the sim and decides what a flight sounds like. `choose` picks the music |
 | `builder-sound.js` | The same for the builder and the career screens |
 
-Hooks elsewhere: `flight/src/main.js` calls `FlightSound.tick`, `.news` and `.toast`, and has the key Q; `flight/build.js` and `rocket-builder/build.js` add the files; `career/career-flight.js` plays `prize`.
+Hooks elsewhere: `flight/src/main.js` calls `FlightSound.tick`, `.news` and `.toast`, and has the key Q; `flight/build.js` and `rocket-builder/build.js` add the files; `career/career-flight.js` plays `prize`; `career/career-ui.js` lets the key Q through to `builder-sound.js`.
 
 - From any other code: `Sound.play('note')`. The names are in `voices.js`. Every button already clicks; put `data-hush` on one that has a sound of its own.
 - Pausing: pass `paused` to `FlightSound.tick`. Effects stop and the music goes on, far away.

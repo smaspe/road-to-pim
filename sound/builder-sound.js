@@ -19,8 +19,12 @@ if (window.Sound) {
   addEventListener('keydown', e => { if (e.key.toLowerCase() === 'q' && !e.ctrlKey && !e.metaKey && !e.altKey && !flying() && !/^(textarea|select)$/i.test(e.target.tagName) && !(e.target.tagName === 'INPUT' && !/checkbox|range/.test(e.target.type))) Sound.toggle(); }, true);
 
   Sound.button($('help').parentNode).id = 'sound'; $('help').before($('sound'));
-  // The career screens cover the header, so they get a button of their own
-  const corner = document.createElement('div'); corner.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:11'; Sound.button(corner, { above: true }); document.body.append(corner);
-  const career = $('career'), show = () => { corner.hidden = !career || career.hidden; };
-  show(); if (career) new MutationObserver(show).observe(career, { attributes: true, attributeFilter: ['hidden'] });
+  // The career screens cover the header, so they get a button of their own: in their bar, where the builder has its own, or in the corner below on the start screen, which has no bar
+  const corner = document.createElement('div'), own = Sound.button(corner, { above: true }); corner.id = 'soundcorner';
+  const career = $('career'), show = () => {
+    const bar = career?.querySelector(':scope>header'), go = bar?.querySelector(':scope>.go'), gap = bar?.querySelector(':scope>.gap');
+    corner.hidden = !career || career.hidden; corner.style.cssText = bar ? 'display:flex' : 'position:fixed;right:16px;bottom:16px;z-index:11'; own.classList.toggle('sound-up', !bar);
+    if (go) go.before(corner); else if (gap) gap.after(corner); else (bar || document.body).append(corner);
+  };
+  show(); if (career) new MutationObserver(show).observe(career, { attributes: true, attributeFilter: ['hidden'], childList: true }); // each screen is written anew
 }

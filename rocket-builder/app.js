@@ -590,7 +590,9 @@ addEventListener('keydown', e => {
 });
 
 // For game modes.
-window.Builder = { get design() { return E.tidy(design); }, get saved() { return savedList(); }, keepToo, get flight() { return $('resume').hidden ? null : about || {}; }, get lesson() { return lastLesson; }, resume: () => $('resume').click(), open: openDesign, toast, refresh, teach: (id, at) => { if (!waiting) toPad({ lesson: id, at, restore: lastFlight }); } }; // teach: play a tutorial, see ../flight/src/lessons.js. at: go on where lesson.at left off
+window.Builder = { get design() { return E.tidy(design); }, get saved() { return savedList(); }, keepToo, get flight() { return $('resume').hidden ? null : about || {}; }, get lesson() { return lastLesson; }, resume: () => $('resume').click(), get lastFlight() { return lastFlight; },
+  // Take over a ship that is out there. keep: from the waiting flight, which goes on without us. If not, from the pad.
+  flyShip: (id, keep) => { if (!waiting) toPad(keep ? { restore: lastFlight, fly: id } : { ...mode('launching', E.tidy(design)), launch: E.tidy(design), fly: id }); }, open: openDesign, toast, refresh, teach: (id, at) => { if (!waiting) toPad({ lesson: id, at, restore: lastFlight }); } }; // teach: play a tutorial, see ../flight/src/lessons.js. at: go on where lesson.at left off
 
 // Name the keys the way this keyboard does.
 if (/Mac|iPhone|iPad/.test(navigator.platform)) {

@@ -5,7 +5,7 @@ const shots = process.argv[2], dist = path.join(process.env.GAME_ROOT || path.jo
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(dist, path.basename(q.url) || 'index.html'); r.setHeader('content-type', 'text/html'); fs.existsSync(f) ? r.end(fs.readFileSync(f)) : (r.statusCode = 404, r.end()); }).listen(0);
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 760 } }), bad = []; p.on('pageerror', e => bad.push(e.message));
-  await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForTimeout(500); await p.click('[data-do=new]'); await p.waitForTimeout(300);
+  await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForTimeout(500); await p.click('[data-do=new]'); await p.click('[data-house=hall]'); await p.waitForTimeout(300);
   for (const node of Career.NODES) for (let i = 0; i < (node.rockets || []).length; i++) {
     const { design } = Career.example(node.id, i); if (!JSON.stringify(design).includes('chute')) continue;
     if (!p.frames().some(x => /flight\.html/.test(x.url()))) { await p.click('#launch'); await p.waitForSelector('#flight:not([hidden])', { timeout: 15000 }); await p.waitForTimeout(600); }

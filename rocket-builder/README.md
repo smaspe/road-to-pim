@@ -10,7 +10,8 @@ The builder is the front page, and Launch opens the flight simulator from `../fl
 - `node crew-test.js [folder for pictures]` checks seats left free: the card, the windows in the drawing, and who goes up in flight.
 - Pictures come from `../sprites/parts/<part id>.svg`. A part with no sprite gets a simple shape from `RocketCore.art`.
 - Designs are saved in the browser's localStorage under `rocket-builder:designs`, and the rocket in progress under `rocket-builder:draft`.
-- `flight-bridge.js` is added to the flight page at build time. It carries the messages between the two, adds Builder and Main menu to the pause screen and holds the flight still while the builder is showing. It also sends the builder a copy of the flight every few seconds, so a reload can pick it up again (`flight-start.js` hooks into the flight's own save code). The flight source itself is not changed here.
+- `flight-bridge.js` is added to the flight page at build time. It carries the messages between the two, adds Builder and Space centre to the pause screen (Main menu in a tutorial) and holds the flight still while the builder is showing. It also sends the builder a copy of the flight every few seconds, so a reload can pick it up again (`flight-start.js` hooks into the flight's own save code). The flight source itself is not changed here.
+- `Builder.flyShip(id, keep)` takes over a ship that is already out there. The tracking station in `../space-centre/` uses it.
 - `node dock-test.js [folder for pictures] [far]` plays the docking loop in the built game: a station goes up, the page reloads, a ferry docks by real key presses, and the ships part again.
 - `node fly-test.js` flies random rockets and compares the builder's figures with the flight's.
 - Game modes such as career plug in through `window.Builder`, `window.GameMode` and `../career/embed.js`. The interface is in `../career/INTERFACE.md`. With none of it present the game is a sandbox.

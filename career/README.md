@@ -5,7 +5,7 @@ A tech tree unlocked with science, the only currency. Science comes from one-tim
 | File | What it is |
 |---|---|
 | `career-core.js` | All the rules and numbers: tree, achievements, example rockets, and what counts in a flight. No page code. Tune here |
-| `career-ui.js`, `career.css` | Start screen, tech tree and achievements, in the builder page |
+| `career-ui.js`, `career.css` | Start screen, tech tree and achievements, in the builder page. Opens the space centre and the tracking station of `../space-centre/` too, and says what stands on their signs |
 | `career-flight.js`, `career-flight.css` | Goals and rewards, in the flight page |
 | `embed.js` | Packs both for the builder's `build.js` |
 | `bots.js` | Scripted pilots, using only the player's controls |
@@ -21,7 +21,7 @@ The tree and the achievements are grouped in chapters (`CHAPTERS` in `career-cor
 - `node resume-test.js`: a flight picked up again pays only into its own career. Needs the built game too.
 - `node regions-test.js [world]`: lands in every region that pays, by the on-screen guide. About two minutes. Run it after a change to terrain, landing or the guide.
 - `node dock-test.js`: docking pays over two launches in the built game, and a copied career takes its ships along.
-- `node menu-test.js [folder]`: the start screen and the ways to it. It opens on every new visit; a reload in the same tab stays in place (sessionStorage `rocket-career:here`, which tests set to skip it). The builder's Main menu button is added by career-ui.js, the flight's by ../rocket-builder/flight-bridge.js (`window.toMenu`).
+- `node menu-test.js [folder]`: the start screen and the ways to it, through the space centre. It opens on every new visit; a reload in the same tab stays in place (sessionStorage `rocket-career:here` holds the name of the screen; tests set it to 1 to begin in the builder). The builder's Space centre button is added by career-ui.js, the flight's by ../rocket-builder/flight-bridge.js (`window.toMenu`), which leads to the main menu only after a tutorial.
 - `node waiting-test.js [folder]`: what waits on the start screen, by name, place and time: the real flight, and a tutorial that was left halfway. Neither replaces the other.
 - `node tutorial-test.js [folder]`: the tutorials in the built game: the list on the start screen (`lessons` in career-ui.js), the pause, and a real flight that waits and comes back.
 - `node look.js <folder>`: pictures of every screen at four window sizes, light and dark.

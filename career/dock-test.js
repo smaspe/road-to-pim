@@ -22,9 +22,9 @@ if (!C.node('dock')) { console.log('No docking ports yet, nothing to test.'); pr
   const now = await earned(); assert(now.includes('meet') && now.includes('dock'), String(now)); assert(!now.includes('station'));
   await key('p'); await p.waitForTimeout(150); await key('b'); await p.waitForTimeout(400);
   // The copied career carries the station. Starting over leaves nothing behind, and loading brings it back.
-  const station = await kept('dock'); assert(JSON.parse(station).ships.length === 1); const menu = async go => { await p.click('#career-bar button'); await p.waitForTimeout(100); if (go === 'copy') await shot('2-tree'); await p.click('[data-do=menu]'); await p.click(`[data-do=${go}]`); };
-  await menu('copy'); const text = await p.inputValue('#career-text'); await p.click('#career-box .row button:last-child'); await p.click('[data-do=continue]'); await p.click('[data-do=build]');
-  await menu('restart'); await p.click('#career-box .main'); assert.equal(await kept('dock'), null); await menu('load'); await p.fill('#career-text', text); await p.click('#career-box .main'); assert.deepEqual(JSON.parse(await kept('dock')), JSON.parse(station));
-  await p.click('[data-do=build]'); f = await fly(1); assert.equal(await f.evaluate(() => window.flight.ships.length), 1);
+  const station = await kept('dock'); assert(JSON.parse(station).ships.length === 1); const menu = async go => { await p.click('#career-bar button'); await p.waitForTimeout(100); if (go === 'copy') await shot('2-tree'); await p.click('#career .tomain'); await p.click('#career [data-do=menu]'); await p.click(`[data-do=${go}]`); };
+  await menu('copy'); const text = await p.inputValue('#career-text'); await p.click('#career-box .row button:last-child'); await p.click('[data-do=continue]'); await p.click('[data-house=hall]');
+  await menu('restart'); await p.click('#career-box .main'); await p.click('[data-house=hall]'); assert.equal(await kept('dock'), null); await menu('load'); await p.fill('#career-text', text); await p.click('#career-box .main'); assert.deepEqual(JSON.parse(await kept('dock')), JSON.parse(station));
+  await p.click('[data-house=hall]'); f = await fly(1); assert.equal(await f.evaluate(() => window.flight.ships.length), 1);
   assert.deepEqual(bad, []); console.log('Docking pays, and a copied career takes its ships along.'); await b.close(); srv.close();
 })().catch(e => { console.error(e); process.exit(1); });

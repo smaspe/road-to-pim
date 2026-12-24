@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), { spawn, execFileSync } = require('child_process');
 const root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const helpers = ['base-kit.js', 'crew-kit.js', 'dock-kit.js', 'pilot.js'];
-const tests = ['career', 'flight/test', 'rocket-builder', 'rocket-format', 'sound', 'website'].flatMap(dir => fs.readdirSync(path.join(root, dir))
+const tests = ['career', 'flight/test', 'rocket-builder', 'rocket-format', 'sound', 'space-centre', 'website'].flatMap(dir => fs.readdirSync(path.join(root, dir))
   .filter(f => f.endsWith('.js') && (dir === 'flight/test' ? !helpers.includes(f) : /(^|-)test\.js$/.test(f))).map(f => `${dir}/${f}`)).concat('tools/private.js');
 const inPage = f => read(f).includes('tools/browser.js'), words = process.argv.slice(2), first = words[0] || 'rules';
 const chosen = tests.filter(f => first === 'all' || (first === 'browser' ? inPage(f) : first === 'rules' ? !inPage(f) : words.some(w => f.includes(w))));

@@ -33,7 +33,8 @@ Saved rockets, careers and ships in orbit are kept by the browser for each addre
 |---|---|
 | `rocket-builder/` | The builder, and the build that joins everything into the game |
 | `flight/` | The flight: physics, worlds, guide, docking, bases, crew, tutorials, map |
-| `career/` | Tech tree, science, achievements and the start screen |
+| `career/` | Tech tree, science, achievements, the start screen and the ways between all screens |
+| `space-centre/` | The space centre, where a game starts, and the tracking station with the ships that are out there |
 | `rocket-format/` | The part catalogue and the format of a design. Part numbers are tuned here, in `rocket-core.js` |
 | `sprites/` | The pixel art and the code that draws it |
 | `sound/` | Effects and music, made in the browser |
